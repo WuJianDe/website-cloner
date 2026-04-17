@@ -1,0 +1,38 @@
+{
+  "name": "website-crawling",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "bin": {
+    "site-clone": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "dev": "tsx src/index.ts",
+    "server": "tsx src/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "axios": "^1.15.0",
+    "cheerio": "^1.2.0",
+    "commander": "^14.0.3",
+    "css-tree": "^3.2.1",
+    "express": "^5.2.1",
+    "iconv-lite": "^0.7.2",
+    "mime-types": "^3.0.2",
+    "p-limit": "^7.3.0"
+  },
+  "devDependencies": {
+    "@types/cheerio": "^0.22.35",
+    "@types/css-tree": "^2.3.11",
+    "@types/express": "^5.0.6",
+    "@types/iconv-lite": "^0.0.1",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}
