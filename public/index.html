@@ -425,13 +425,26 @@
     // ⑦ 頁面載入時 cache DOM 參考，避免 hot path 重複查詢
     const $ = (id) => document.getElementById(id);
     const dom = {};
-    window.addEventListener('DOMContentLoaded', () => {
+
+    function initDom() {
       ['url-input','start-btn','cancel-btn','progress-section','spinner',
        'status-text','cnt-pages','cnt-assets','cnt-errors','log-box',
        'result-section','res-pages','res-assets','res-errors','open-link',
        'history-section','history-list','depth','max-pages','concurrency',
        'external-assets'].forEach(id => { dom[id] = $(id); });
-    });
+
+      dom['url-input'].addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') startCrawl();
+      });
+
+      loadHistory();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDom);
+    } else {
+      initDom();
+    }
 
     const icons = { page:'📄', asset:'📦', rewrite:'✏️', error:'✗', info:'•', done:'✅' };
     const LOG_MAX = 300;
@@ -543,12 +556,6 @@
       } catch {}
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      dom['url-input'].addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') startCrawl();
-      });
-    });
-
     // ⑧ 顯示可讀格式的歷史紀錄  ⑨ 加刪除按鈕
     async function loadHistory() {
       try {
@@ -599,8 +606,6 @@
         btn.disabled = false;
       }
     }
-
-    loadHistory();
   </script>
 </body>
 </html>
