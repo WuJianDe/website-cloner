@@ -125,7 +125,7 @@ app.delete('/api/downloads/:name', (req: Request, res: Response) => {
 
 app.use('/downloads', express.static(path.join(process.cwd(), 'downloads')));
 
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`\n🌐 網站爬取工具已啟動！`);
-  console.log(`   開啟瀏覽器前往: http://localhost:${PORT}\n`);
+  console.log(`   開啟瀏覽器前往: http://127.0.0.1:${PORT}\n`);
 });
